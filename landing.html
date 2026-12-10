@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dm Play</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: #0b0b0b;
+      color: #ffd700;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .dm-wrapper {
+      background-color: #0b0b0b;
+      color: #ffd700;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .dm-wrapper .container {
+      width: 100%;
+      max-width: 450px;
+      background: radial-gradient(circle at top, #1c1c1c 0%, #111111 60%, #080808 100%);
+      padding: 16px 20px 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-left: 1px solid rgba(255, 215, 0, 0.15);
+      border-right: 1px solid rgba(255, 215, 0, 0.15);
+    }
+
+    .dm-wrapper .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 11, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .dm-wrapper .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dm-wrapper .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    }
+
+    .dm-wrapper .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dm-wrapper .btn-header-login {
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      background: transparent;
+      color: #ffd700;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dm-wrapper .btn-header-register {
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #111111;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .dm-wrapper .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      margin: 20px 0 24px 0;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .dm-wrapper .hero-title span {
+      color: #ffaa00;
+    }
+
+    .dm-wrapper .hero-card {
+      width: 100%;
+      background: rgba(255, 215, 0, 0.02);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 24px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 150px;
+    }
+
+    .dm-wrapper .hero-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #111111;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    .dm-wrapper .hero-card-label {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffd700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .dm-wrapper .tag-pill {
+      margin-top: 24px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      background: rgba(255, 215, 0, 0.05);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dm-wrapper .tag-pill::before {
+      content: "•";
+      color: #ffd700;
+      font-size: 16px;
+    }
+
+    .dm-wrapper .cta-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .dm-wrapper .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #111111;
+      padding: 16px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 15px;
+      text-align: center;
+      border: none;
+      display: block;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.25);
+    }
+
+    .dm-wrapper .btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: #ffd700;
+      padding: 15px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      display: block;
+    }
+
+    .dm-wrapper .desc-text {
+      text-align: center;
+      color: #ffe680;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .dm-wrapper .disclaimer {
+      text-align: center;
+      color: #cca300;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .dm-wrapper .section-tag {
+      color: #ffd700;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 40px;
+      text-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+    }
+
+    .dm-wrapper .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      margin: 8px 0 12px 0;
+      color: #ffd700;
+    }
+
+    .dm-wrapper .section-subtitle {
+      text-align: center;
+      color: #ffe680;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .dm-wrapper .card-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dm-wrapper .card-item {
+      background: rgba(255, 215, 0, 0.02);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .dm-wrapper .card-badge {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd700;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .dm-wrapper .card-badge-square {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .dm-wrapper .card-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #ffd700;
+    }
+
+    .dm-wrapper .card-desc {
+      color: #ffe680;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .dm-wrapper .final-box {
+      width: 100%;
+      background: rgba(255, 215, 0, 0.02);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 20px;
+      padding: 30px 20px;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .dm-wrapper .table-box {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .dm-wrapper .table-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+      font-size: 13px;
+    }
+
+    .dm-wrapper .table-label {
+      color: #ffe680;
+    }
+
+    .dm-wrapper .table-val {
+      font-weight: 700;
+      text-align: right;
+      color: #ffd700;
+    }
+
+    .dm-wrapper .footer {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .dm-wrapper .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #ffd700;
+    }
+
+    .dm-wrapper .footer-copy {
+      color: #cca300;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="dm-wrapper">
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-box">
+          <span class="logo-text">DM Play</span>
+        </div>
+        <div class="header-actions">
+          <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-header-login">Login</a>
+          <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-header-register">Register</a>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <h1 class="hero-title">Welcome to <span>DM Play</span></h1>
+
+      <div class="hero-card">
+        <div class="hero-badge">DM Play</div>
+        <div class="hero-card-label">DM Play</div>
+      </div>
+
+      <div class="tag-pill">PREMIUM MOBILE EXPERIENCE</div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-box">
+        <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-primary">Register &amp; Play Free &rarr;</a>
+        <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-secondary">Login to Your Account</a>
+      </div>
+
+      <p class="desc-text">
+        A fresh, fast and stylish place for quick casual sessions, daily challenges and friendly competition — designed beautifully for mobile.
+      </p>
+      <p class="disclaimer">Ages 18+ · Entertainment only · Play responsibly</p>
+
+      <!-- Feature Section 1 -->
+      <div class="section-tag">WHY YOU'LL LOVE IT</div>
+      <h2 class="section-title">Made for quick breaks</h2>
+      <p class="section-subtitle">A clean premium experience, compact sections and a mobile-first layout.</p>
+
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-badge">01</div>
+          <div class="card-heading">Quick sessions</div>
+          <div class="card-desc">Short casual sessions built for those moments when you have a few spare minutes.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">02</div>
+          <div class="card-heading">Free play coins</div>
+          <div class="card-desc">Start with 5,000 play coins and explore the casual collection without purchases.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">03</div>
+          <div class="card-heading">Friends &amp; streaks</div>
+          <div class="card-desc">Share your invite code, add friends and compare your progress on the weekly board.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">04</div>
+          <div class="card-heading">Fast on mobile</div>
+          <div class="card-desc">Built around a lightweight experience that looks sharp on modern phones and browsers.</div>
+        </div>
+      </div>
+
+      <!-- Feature Section 2 (Lobby) -->
+      <div class="section-tag">PICK YOUR MODE</div>
+      <h2 class="section-title">Explore the lobby</h2>
+      <p class="section-subtitle">Simple casual categories in a clean, easy-to-browse collection.</p>
+
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-badge-square">QP</div>
+          <div class="card-heading">Quick Play</div>
+          <div class="card-desc">Fast reaction and timing sessions.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge-square">PZ</div>
+          <div class="card-heading">Puzzle Zone</div>
+          <div class="card-desc">Tile, word and logic puzzles.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge-square">AR</div>
+          <div class="card-heading">Arcade Corner</div>
+          <div class="card-desc">Retro-style casual arcade sessions.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge-square">CD</div>
+          <div class="card-heading">Card &amp; Board</div>
+          <div class="card-desc">Relaxed solo or friendly play.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge-square">DC</div>
+          <div class="card-heading">Daily Challenges</div>
+          <div class="card-desc">Fresh goals to add variety every day.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge-square">FR</div>
+          <div class="card-heading">Friends Room</div>
+          <div class="card-desc">Compare streaks and share progress.</div>
+        </div>
+      </div>
+
+      <!-- How to get started -->
+      <div class="section-tag">START IN MINUTES</div>
+      <h2 class="section-title">How to get started</h2>
+      <p class="section-subtitle">Four simple steps to enter the DM Play experience.</p>
+
+      <div class="card-list">
+        <div class="card-item">
+          <div class="card-badge">01</div>
+          <div class="card-heading">Register free</div>
+          <div class="card-desc">Create your account and complete verification.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">02</div>
+          <div class="card-heading">Collect your coins</div>
+          <div class="card-desc">Receive your welcome play coins and open the lobby.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">03</div>
+          <div class="card-heading">Pick a game</div>
+          <div class="card-desc">Choose a category and start a casual session.</div>
+        </div>
+        <div class="card-item">
+          <div class="card-badge">04</div>
+          <div class="card-heading">Build your streak</div>
+          <div class="card-desc">Return daily and keep your progress moving.</div>
+        </div>
+      </div>
+
+      <!-- Final CTA Box -->
+      <div class="final-box">
+        <h2 class="section-title">Your next session <span style="color: #ffaa00;">starts here</span></h2>
+        <p class="section-subtitle" style="margin-bottom: 20px;">Register free, collect your play coins and explore the DM Play lobby.</p>
+        <div class="cta-box">
+          <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-primary">Register Free</a>
+          <a href="https://www.dmplay23.com/#/register?invitationCode=332861786817" class="btn-secondary">Login</a>
+        </div>
+        <p class="disclaimer" style="margin-top: 15px;">Ages 18+ · Entertainment only · Play responsibly</p>
+      </div>
+
+      <!-- App Details Table -->
+      <div class="section-tag" style="margin-top: 50px;">AT A GLANCE</div>
+      <h2 class="section-title">App details</h2>
+
+      <div class="table-box">
+        <div class="table-row">
+          <span class="table-label">Name</span>
+          <span class="table-val">DM Play</span>
+        </div>
+        <div class="table-row">
+          <span class="table-label">Type</span>
+          <span class="table-val">Casual games &amp; daily challenges</span>
+        </div>
+        <div class="table-row">
+          <span class="table-label">Platforms</span>
+          <span class="table-val">Android, iOS &amp; modern browsers</span>
+        </div>
+        <div class="table-row">
+          <span class="table-label">Welcome coins</span>
+          <span class="table-val">5,000 free play coins</span>
+        </div>
+        <div class="table-row">
+          <span class="table-label">Access</span>
+          <span class="table-val">Fast mobile registration</span>
+        </div>
+        <div class="table-row">
+          <span class="table-label">Account</span>
+          <span class="table-val">Secure player profile</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-logo">
+          <span>DM Play</span>
+        </div>
+        <p class="footer-copy">Ages 18+ · Entertainment only · Play responsibly</p>
+        <p class="footer-copy">© 2026 DM Play. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
